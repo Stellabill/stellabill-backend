@@ -235,7 +235,7 @@ export function createStellarBillClient(options: StellarBillClientOptions): Stel
     method: string,
     urlPath: string,
     rawResult: unknown,
-  ): Promise<SdkResult<T>>({
+  ): Promise<SdkResult<T>> {
     const r = (await rawResult) as { data: T | undefined; error: unknown; response: Response };
     const { data, error, response } = r;
     const status = response.status;
